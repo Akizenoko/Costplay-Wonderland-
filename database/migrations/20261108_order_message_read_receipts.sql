@@ -1,0 +1,2 @@
+ALTER TABLE order_messages
+  ADD COLUMN read_at DATETIME DEFAULT NULL AFTER message;

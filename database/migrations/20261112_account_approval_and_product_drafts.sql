@@ -1,0 +1,15 @@
+ALTER TABLE user_accounts
+  ADD COLUMN first_name VARCHAR(60) DEFAULT NULL,
+  ADD COLUMN middle_initial VARCHAR(5) DEFAULT NULL,
+  ADD COLUMN last_name VARCHAR(60) DEFAULT NULL,
+  ADD COLUMN phone VARCHAR(24) DEFAULT NULL,
+  ADD COLUMN registration_id_type VARCHAR(40) DEFAULT NULL,
+  ADD COLUMN registration_id_path VARCHAR(255) DEFAULT NULL,
+  ADD COLUMN phone_verified TINYINT(1) NOT NULL DEFAULT 0,
+  ADD COLUMN is_approved TINYINT(1) NOT NULL DEFAULT 1,
+  ADD COLUMN approval_status ENUM('pending','approved','rejected') NOT NULL DEFAULT 'approved',
+  ADD COLUMN approved_at DATETIME DEFAULT NULL;
+
+ALTER TABLE products
+  ADD COLUMN is_draft TINYINT(1) NOT NULL DEFAULT 0,
+  ADD COLUMN discount_percent DECIMAL(5,2) NOT NULL DEFAULT 0;
